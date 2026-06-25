@@ -124,6 +124,40 @@ body{
   display:flex;align-items:center;justify-content:center;transition:.15s;
 }
 .icon-btn:active{transform:scale(.9)}
+.avatar-btn{
+  width:40px;height:40px;flex-shrink:0;border:none;cursor:pointer;border-radius:50%;
+  font-size:21px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#FFE3EB,#ECE8FF);
+  box-shadow:0 0 0 2px #fff, var(--shadow);transition:.15s;
+}
+.avatar-btn:active{transform:scale(.9)}
+/* profile screen */
+.profile-head{text-align:center}
+.pf-avatar{
+  width:86px;height:86px;border-radius:50%;margin:4px auto 10px;font-size:42px;
+  display:flex;align-items:center;justify-content:center;border:3px solid #fff;
+  background:linear-gradient(160deg,#FFE3EB,#ECE8FF);
+  box-shadow:0 8px 18px rgba(124,108,240,.25);
+}
+.pf-name{font-size:20px;font-weight:900}
+.pf-sub{font-size:12.5px;color:var(--ink-soft);margin-top:3px}
+.pf-chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.pf-stats{display:flex;text-align:center}
+.pf-stats>div{flex:1}
+.pf-stats b{display:block;font-size:20px;font-weight:900}
+.pf-stats span{font-size:11px;color:var(--ink-soft);font-weight:700}
+.pf-row{display:flex;align-items:center;gap:12px;cursor:pointer}
+.pf-ico{
+  width:42px;height:42px;border-radius:13px;font-size:20px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+}
+.pf-rt{flex:1}
+.pf-rt b{display:block;font-size:14px}
+.pf-rt span{font-size:12px;color:var(--ink-soft)}
+.pf-arr{color:var(--ink-soft);font-size:18px;font-weight:800;flex-shrink:0}
+.pf-list{padding:4px 16px}
+.pf-list .pf-row{padding:13px 2px;border-bottom:1px solid #F3E9EE}
+.pf-list .pf-row:last-child{border-bottom:none}
 .back-btn{
   width:38px;height:38px;flex-shrink:0;border:none;cursor:pointer;
   background:#fff;border-radius:50%;font-size:18px;color:var(--ink);
@@ -144,14 +178,15 @@ body{
 .dragon-stage .clouds span:nth-child(3){top:62%;animation-delay:-6.5s;font-size:17px}
 @keyframes drift{from{right:-12%}to{right:105%}}
 .dragon{
-  font-size:84px;line-height:1;display:inline-block;
+  width:150px;display:inline-block;
   animation:bob 2.6s ease-in-out infinite;
   filter:drop-shadow(0 14px 18px rgba(124,108,240,.30));
   cursor:pointer;user-select:none;position:relative;z-index:2;
   transition:transform .2s;
 }
+.dragon img{display:block;width:100%;height:auto;pointer-events:none}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(3deg)}}
-.dragon.pet{animation:none;transform:scale(1.25) rotate(-8deg)}
+.dragon.pet{animation:none;transform:scale(1.18) rotate(-6deg)}
 .dragon-name{font-weight:900;font-size:17px;margin-top:6px;position:relative;z-index:2}
 .dragon-lvl{font-size:12.5px;color:#7C6CF0;font-weight:700;margin-bottom:12px;position:relative;z-index:2}
 .dragon-bubble{
@@ -235,6 +270,31 @@ body{
   transition:.15s;
 }
 .fab:active{transform:scale(.92)}
+
+/* ---- habit daily check-in ---- */
+.checkin{margin-top:13px;border-top:1px dashed #F0E7EC;padding-top:13px}
+.ci-q{font-size:12.5px;font-weight:800;margin-bottom:9px}
+.ci-btns{display:flex;gap:8px}
+.ci-btns button{
+  flex:1;background:#fff;border:2px solid;border-radius:14px;padding:11px 6px;
+  font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer;transition:.15s;
+}
+.ci-btns button:active{transform:scale(.96)}
+.ci-win{border-color:var(--mint);color:#15745C}
+.ci-win:active{background:var(--mint-soft)}
+.ci-slip{border-color:#AFC9FF;color:#3E63B0}
+.ci-slip:active{background:#EAF1FF}
+.ci-logged{
+  display:flex;align-items:flex-start;gap:10px;border-radius:14px;
+  padding:12px 13px;font-size:12.5px;font-weight:700;line-height:1.7;
+}
+.ci-logged.win{background:var(--mint-soft);color:#15745C}
+.ci-logged.slip{background:#EAF1FF;color:#3E63B0}
+.ci-logged .em{font-size:20px;flex-shrink:0;line-height:1.4}
+.ci-undo{
+  background:none;border:none;font-family:inherit;font-weight:800;font-size:11px;
+  color:var(--ink-soft);cursor:pointer;text-decoration:underline;flex-shrink:0;align-self:center;
+}
 
 /* ============ WIZARD (modal) ============ */
 .overlay{
@@ -327,6 +387,38 @@ body{
   display:flex;align-items:center;justify-content:center;font-size:13px;
   margin-left:-8px;border:2px solid rgba(255,255,255,.6);
 }
+.challenge{cursor:pointer}
+.ch-prog{height:8px;background:rgba(255,255,255,.3);border-radius:99px;overflow:hidden;margin:10px 0 2px}
+.ch-prog i{display:block;height:100%;border-radius:99px;background:#fff;transition:width .6s ease}
+.ch-prog-tx{font-size:11.5px;font-weight:800;opacity:.95}
+.challenge.done-ch{opacity:.92}
+/* ===== CHALLENGE DETAIL ===== */
+.chd-hero{border-radius:24px;padding:20px;color:#fff;position:relative;overflow:hidden;box-shadow:var(--shadow);margin-bottom:14px}
+.chd-hero .big-ico{position:absolute;left:-10px;bottom:-18px;font-size:104px;opacity:.22;transform:rotate(-12deg)}
+.chd-hero .tag{display:inline-block;background:rgba(255,255,255,.25);border-radius:99px;padding:4px 12px;font-size:11px;font-weight:800;margin-bottom:8px}
+.chd-hero h3{font-size:20px;font-weight:900;margin-bottom:6px}
+.chd-hero p{font-size:12.5px;opacity:.93;line-height:1.7;max-width:250px}
+.chd-hero .chd-meta{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:12px;font-weight:800}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.dots i{width:18px;height:18px;border-radius:50%;background:#EFE9F2;display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;font-weight:900}
+.dots i.fill{background:var(--mint)}
+.dots i.today{background:var(--secondary);box-shadow:0 0 0 3px var(--secondary-soft)}
+.prog-big{height:14px;background:#F1E9EE;border-radius:99px;overflow:hidden;margin:8px 0}
+.prog-big i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--mint),#6EE0B8);transition:width .6s ease}
+.ci-big{width:100%;border:none;border-radius:18px;font-family:inherit;font-size:15px;font-weight:800;padding:15px;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--mint),#2FAE8C);box-shadow:0 8px 18px rgba(62,207,170,.4);transition:.15s}
+.ci-big:active{transform:scale(.97)}
+.ci-big.flash{background:linear-gradient(135deg,#FFB648,#F08A3C);box-shadow:none}
+.ci-big.full{background:linear-gradient(135deg,var(--secondary),#B49FFF)}
+.ci-big.join{background:linear-gradient(135deg,var(--primary),#FF9F7A);box-shadow:0 8px 18px rgba(255,122,158,.35)}
+.ci-task{text-align:center;font-size:12.5px;font-weight:700;color:var(--ink-soft);margin-bottom:12px}
+.mstone{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:16px;background:#fff;margin-bottom:8px;box-shadow:var(--shadow)}
+.mstone.lock{opacity:.55}
+.mstone .m-ic{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:19px;background:var(--sun-soft);flex-shrink:0}
+.mstone.got .m-ic{background:var(--mint-soft)}
+.mstone .m-bd{flex:1}
+.mstone .m-bd b{font-size:13px;font-weight:800;display:block}
+.mstone .m-bd span{font-size:11px;color:var(--ink-soft);font-weight:700}
+.mstone .m-st{font-size:16px}
 /* badges */
 .badges{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .badge{
@@ -387,6 +479,37 @@ body{
   background:linear-gradient(135deg,#FFB648,#F08A3C);
   box-shadow:0 8px 18px rgba(240,138,60,.45);
 }
+/* ============ LEADERBOARD ============ */
+.lb-card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.lb-card-head b{font-size:15px;font-weight:900}
+.lb-preview{display:flex;justify-content:space-around;gap:8px}
+.lb-mini{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11.5px;font-weight:800}
+.lb-mini .m-medal{font-size:17px}
+.lb-mini .m-av{font-size:26px}
+.lb-sub{font-size:12.5px;color:var(--ink-soft);font-weight:700;text-align:center;margin-bottom:6px}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:8px 0 18px}
+.pod{flex:1;text-align:center;max-width:108px}
+.pod-av{font-size:34px;display:block;line-height:1.1}
+.pod b{display:block;font-size:12px;font-weight:900;margin-top:4px}
+.pod-xp{font-size:10px;color:var(--ink-soft);font-weight:800}
+.pod-bar{margin-top:8px;border-radius:16px 16px 0 0;display:flex;flex-direction:column;align-items:center;gap:2px;padding-top:8px;color:#fff}
+.pod.p1 .pod-bar{height:92px;background:linear-gradient(180deg,#FFD15C,#FFB648)}
+.pod.p2 .pod-bar{height:70px;background:linear-gradient(180deg,#C9C2F2,#A99FE8)}
+.pod.p3 .pod-bar{height:54px;background:linear-gradient(180deg,#F6B98F,#E89B6B)}
+.pod-medal{font-size:19px}
+.pod-rank{font-weight:900;font-size:14px}
+.lb-row{display:flex;align-items:center;gap:12px;padding:11px 14px;background:#fff;border-radius:16px;margin-bottom:8px;box-shadow:var(--shadow)}
+.lb-rank{width:22px;text-align:center;font-weight:900;color:var(--ink-soft);font-size:14px}
+.lb-av{font-size:23px}
+.lb-nm{flex:1;min-width:0}
+.lb-nm b{font-size:13px;font-weight:800;display:block}
+.lb-nm span{font-size:10.5px;color:var(--ink-soft);font-weight:700}
+.lb-xp{font-weight:900;font-size:12px;color:var(--secondary)}
+.lb-row.me{background:linear-gradient(135deg,var(--secondary-soft),#fff);border:1.5px solid var(--secondary)}
+.lb-row.pinned{position:sticky;bottom:8px;margin-top:12px;box-shadow:0 8px 20px rgba(124,108,240,.28)}
+.lb-locked{position:relative}
+.lb-blur{filter:blur(5px);pointer-events:none;user-select:none}
+.lb-lock{position:absolute;inset:-4px;display:flex;align-items:center;justify-content:center;padding:8px}
 .perk{
   display:flex;align-items:center;gap:10px;text-align:right;
   background:#fff;border-radius:16px;padding:11px 14px;margin-bottom:8px;
@@ -407,14 +530,115 @@ body{
 }
 .plan.sel{border-color:#F08A3C;background:var(--sun-soft)}
 
-/* ============ COACH ============ */
-.dialects{display:flex;gap:8px;margin-bottom:14px}
-.dialects button{
-  flex:1;border:2px solid #F3E9EE;background:#fff;border-radius:16px;
-  font-family:inherit;font-size:12.5px;font-weight:800;padding:10px 4px;
-  cursor:pointer;color:var(--ink-soft);transition:.15s;
+/* ============ STORY READER (full-screen feed) ============ */
+.story-hero,.story-mini{cursor:pointer}
+#premium{z-index:210}
+.reader{
+  position:absolute;inset:0;z-index:150;background:var(--bg);
+  display:none;flex-direction:column;
 }
-.dialects button.on{border-color:var(--secondary);background:var(--secondary-soft);color:var(--secondary)}
+.reader.open{display:flex;animation:fadeUp .3s ease}
+.reader-close{
+  position:absolute;top:16px;left:16px;z-index:30;
+  width:38px;height:38px;border:none;border-radius:50%;cursor:pointer;
+  background:rgba(46,36,51,.5);color:#fff;font-size:15px;backdrop-filter:blur(6px);
+  display:flex;align-items:center;justify-content:center;
+}
+.reader-feed{flex:1;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
+.reader-feed::-webkit-scrollbar{display:none}
+.story-page{
+  min-height:100%;scroll-snap-align:start;scroll-snap-stop:always;
+  display:flex;flex-direction:column;padding-bottom:26px;
+}
+.sp-hero{
+  padding:56px 22px 22px;color:#fff;position:relative;
+  border-radius:0 0 28px 28px;box-shadow:var(--shadow);
+}
+.sp-badge{
+  display:inline-block;background:rgba(255,255,255,.22);border-radius:99px;
+  padding:5px 14px;font-size:11.5px;font-weight:800;margin-bottom:14px;
+}
+.sp-person{display:flex;align-items:center;gap:12px}
+.sp-person .av{
+  width:54px;height:54px;border-radius:50%;font-size:28px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.25);border:2px solid rgba(255,255,255,.6);
+}
+.sp-person b{display:block;font-size:16px;font-weight:900}
+.sp-person span{font-size:12.5px;opacity:.9}
+.sp-play{
+  margin:20px auto 2px;width:62px;height:62px;border-radius:50%;
+  background:rgba(255,255,255,.22);border:2px solid #fff;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;font-size:23px;backdrop-filter:blur(4px);
+}
+.sp-body{padding:20px 22px 0}
+.sp-text{font-size:14.5px;line-height:2.1;font-weight:500;white-space:pre-line}
+.sp-actions{display:flex;gap:9px;margin:20px 0 4px}
+.sp-act{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:7px;
+  background:#fff;border:2px solid #F3E9EE;border-radius:16px;padding:11px 4px;
+  font-family:inherit;font-size:13px;font-weight:800;color:var(--ink);cursor:pointer;transition:.15s;
+}
+.sp-act:active{transform:scale(.95)}
+.sp-act.liked{background:var(--primary-soft);border-color:var(--primary);color:var(--primary)}
+.sp-cmts{padding:8px 22px 0}
+.sp-cmts .h2{margin:16px 0 12px}
+.cmt-input{display:flex;gap:8px;align-items:center}
+.cmt-input input{
+  flex:1;border:2px solid #F3E9EE;background:#fff;border-radius:99px;
+  padding:11px 16px;font-family:inherit;font-size:13px;outline:none;transition:.15s;
+}
+.cmt-input input:focus{border-color:var(--secondary)}
+.cmt-input button{
+  width:42px;height:42px;flex-shrink:0;border:none;border-radius:50%;cursor:pointer;
+  background:linear-gradient(135deg,var(--secondary),#9B8DF5);color:#fff;font-size:16px;
+}
+.cmt{display:flex;gap:10px;margin-bottom:14px;animation:fadeUp .3s ease}
+.cmt .c-av{
+  width:38px;height:38px;border-radius:50%;flex-shrink:0;font-size:19px;
+  background:var(--secondary-soft);display:flex;align-items:center;justify-content:center;
+}
+.cmt .c-body{flex:1}
+.cmt .c-bubble{background:#fff;border-radius:6px 16px 16px 16px;padding:10px 13px;box-shadow:var(--shadow)}
+.cmt .c-bubble b{font-size:12.5px;display:block;margin-bottom:2px}
+.cmt .c-bubble p{font-size:12.5px;line-height:1.7;color:var(--ink)}
+.cmt .c-meta{display:flex;gap:14px;margin:5px 8px 0;font-size:11px;font-weight:700;color:var(--ink-soft)}
+.cmt .c-meta span{cursor:pointer}
+.sp-next{
+  text-align:center;padding:18px 0 2px;margin-top:auto;
+  color:var(--ink-soft);font-size:12px;font-weight:800;
+  animation:bobHint 1.6s ease-in-out infinite;
+}
+@keyframes bobHint{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+
+/* ============ COACH ============ */
+.dia-dd{position:relative}
+.dia-btn{
+  display:inline-flex;align-items:center;gap:7px;
+  border:2px solid var(--secondary-soft);background:#fff;border-radius:14px;
+  font-family:inherit;font-size:12.5px;font-weight:800;color:var(--secondary);
+  padding:9px 13px;cursor:pointer;transition:.15s;
+}
+.dia-btn:active{transform:scale(.97)}
+.dia-btn .caret{font-size:10px;transition:transform .2s}
+.dia-dd.open .dia-btn .caret{transform:rotate(180deg)}
+.dia-menu{
+  position:absolute;top:calc(100% + 6px);left:0;z-index:30;min-width:150px;
+  background:#fff;border-radius:16px;padding:6px;
+  box-shadow:0 16px 34px rgba(58,46,63,.18);border:1px solid #F1E9EE;
+  opacity:0;transform:translateY(-6px) scale(.97);pointer-events:none;transition:.16s;
+}
+.dia-dd.open .dia-menu{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+.dia-menu button{
+  display:flex;align-items:center;gap:9px;width:100%;
+  border:none;background:none;border-radius:11px;
+  font-family:inherit;font-size:13px;font-weight:800;color:var(--ink);
+  padding:10px 11px;cursor:pointer;text-align:right;transition:.12s;
+}
+.dia-menu button:hover{background:var(--bg)}
+.dia-menu button.on{background:var(--secondary-soft);color:var(--secondary)}
+.dia-menu button .tick{margin-right:auto;font-size:12px;opacity:0}
+.dia-menu button.on .tick{opacity:1}
 .chat{display:flex;flex-direction:column;gap:10px;padding-bottom:8px}
 .msg{
   max-width:78%;padding:11px 15px;border-radius:20px;
@@ -510,19 +734,19 @@ body{
         </div>
         <div style="display:flex;align-items:center;gap:8px">
           <div class="points">⭐ <span id="pts">1,240</span></div>
-          <button class="icon-btn" onclick="openStats()" aria-label="إحصائياتي">📊</button>
+          <button class="avatar-btn" onclick="openProfile()" aria-label="ملفّي الشخصي">🧑</button>
         </div>
       </div>
 
       <div class="dragon-stage">
         <div class="clouds"><span>☁️</span><span>☁️</span><span>✨</span></div>
-        <div class="dragon" id="dragon" onclick="petDragon(event)">🐉</div>
+        <div class="dragon" id="dragon" onclick="petDragon(event)"><img src="dragon.svg" alt="سنّور التنين"></div>
         <div class="dragon-name">سنّور</div>
-        <div class="dragon-lvl">المستوى 7 • تنين صغير سعيد</div>
+        <div class="dragon-lvl" id="dragonLvl">المستوى 7 • تنين صغير سعيد</div>
         <div class="dragon-bubble" id="dragonSay">إنت بطل! خلينا نكمّل سوا 💪</div>
         <div class="xp-wrap">
           <div class="xp-bar"><i id="xpFill"></i></div>
-          <div class="xp-txt"><span>620 / 1000 XP</span><span>المستوى 8 قريب! 🎉</span></div>
+          <div class="xp-txt" id="xpTxt"><span>620 / 900 XP</span><span>المستوى 8 قريب! 🎉</span></div>
         </div>
       </div>
 
@@ -566,15 +790,6 @@ body{
         </div>
       </div>
 
-      <div class="card" style="background:linear-gradient(135deg,#FFF1DC,#fff)">
-        <div style="display:flex;align-items:center;gap:12px">
-          <span style="font-size:34px">💰</span>
-          <div>
-            <b style="font-size:15px">وفّرت 340 ريال هالشهر!</b>
-            <p class="muted">من يوم ما خفّفت الأرجيلة والطلبات الليلية 🔥</p>
-          </div>
-        </div>
-      </div>
     </section>
 
     <!-- ================= HABITS ================= -->
@@ -583,7 +798,7 @@ body{
         <div class="hello"><b>عاداتي 🔄</b><span>كل عادة سيئة... إلها بديل حلو</span></div>
       </div>
 
-      <div class="card habit-card">
+      <div class="card habit-card" data-success="23" data-total="28" data-logged="">
         <div class="habit-head">
           <div class="habit-emoji" style="background:var(--primary-soft)">💨</div>
           <div><b>أرجيلة بعد الدوام</b><span>المحفّز: الملل + القعدة مع الشباب</span></div>
@@ -593,11 +808,12 @@ body{
           <span class="arrow">←</span>
           <span class="to">قعدة بلايستيشن / مشي مع نفس الشلة 🎮</span>
         </div>
-        <div class="mini-bar"><i style="width:82%"></i></div>
-        <div class="habit-foot"><span>تحسّن 82%</span><span>23 يوم نجاح من أصل 28</span></div>
+        <div class="mini-bar"><i></i></div>
+        <div class="habit-foot"><span class="imp"></span><span class="days"></span></div>
+        <div class="checkin"></div>
       </div>
 
-      <div class="card habit-card">
+      <div class="card habit-card" data-success="17" data-total="28" data-logged="">
         <div class="habit-head">
           <div class="habit-emoji" style="background:var(--secondary-soft)">📱</div>
           <div><b>سكرولينغ قبل النوم</b><span>المحفّز: التوتر وما بعرف أسكّر يومي</span></div>
@@ -607,11 +823,12 @@ body{
           <span class="arrow">←</span>
           <span class="to">بودكاست هادي + الجوال برّا الغرفة 🎧</span>
         </div>
-        <div class="mini-bar"><i style="width:61%"></i></div>
-        <div class="habit-foot"><span>تحسّن 61%</span><span>17 يوم نجاح من أصل 28</span></div>
+        <div class="mini-bar"><i></i></div>
+        <div class="habit-foot"><span class="imp"></span><span class="days"></span></div>
+        <div class="checkin"></div>
       </div>
 
-      <div class="card habit-card">
+      <div class="card habit-card" data-success="9" data-total="20" data-logged="">
         <div class="habit-head">
           <div class="habit-emoji" style="background:var(--mint-soft)">⏰</div>
           <div><b>تأجيل المذاكرة</b><span>المحفّز: المادة تقيلة وما بعرف من وين أبدأ</span></div>
@@ -621,8 +838,9 @@ body{
           <span class="arrow">←</span>
           <span class="to">قاعدة الـ 10 دقايق: بس ابدأ، والباقي بييجي 📚</span>
         </div>
-        <div class="mini-bar"><i style="width:45%"></i></div>
-        <div class="habit-foot"><span>تحسّن 45%</span><span>بداية حلوة، كمّل! 🌱</span></div>
+        <div class="mini-bar"><i></i></div>
+        <div class="habit-foot"><span class="imp"></span><span class="days"></span></div>
+        <div class="checkin"></div>
       </div>
 
       <div class="card" style="background:linear-gradient(135deg,var(--secondary-soft),#fff);text-align:center">
@@ -639,47 +857,41 @@ body{
         <div class="hello"><b>التحديات 🏆</b><span>تحديات موسمية على ذوقنا العربي</span></div>
       </div>
 
-      <div class="challenge" style="background:linear-gradient(135deg,#7C6CF0,#5B4BD6)">
-        <span class="big-ico">📚</span>
-        <span class="tag">🔥 شغّال الآن • باقي 12 يوم</span>
-        <b>تحدي موسم الامتحانات</b>
-        <p>14 يوم بدون سهر فوق 12 بالليل + ساعتين مذاكرة مركّزة. إنت وآلاف الطلاب العرب سوا!</p>
-        <div class="ch-foot">
-          <div class="avatars"><span>🧑</span><span>👩</span><span>🧔</span><span>👱‍♀️</span></div>
-          <span>+8,420 مشارك</span>
-          <button class="ch-btn" style="margin-right:auto;color:#5B4BD6" onclick="toast('انضميت لتحدي الامتحانات! 🎉')">منضم ✓</button>
+      <div class="card lb-card" onclick="openLeaderboard()" style="cursor:pointer">
+        <div class="lb-card-head">
+          <b>🏅 لوحة المتصدرين</b>
+          <span class="chip">ترتيبك #<span class="my-rank">—</span> ←</span>
+        </div>
+        <div class="lb-preview" id="lbPreview"></div>
+      </div>
+
+      <div id="chList"></div>
+
+    </section>
+
+    <!-- ============ CHALLENGE DETAIL ============ -->
+    <section class="screen" id="chDetail">
+      <div class="topbar">
+        <div style="display:flex;align-items:center;gap:10px">
+          <button class="back-btn" onclick="backToChallenges()" aria-label="رجوع">→</button>
+          <div class="hello"><b id="chdTitle">التحدي</b><span>متابعتك اليومية</span></div>
+        </div>
+      </div>
+      <div id="chdBody"></div>
+    </section>
+
+    <!-- ================= LEADERBOARD ================= -->
+    <section class="screen" id="leaderboard">
+      <div class="topbar">
+        <div style="display:flex;align-items:center;gap:10px">
+          <button class="back-btn" onclick="backToChallenges()" aria-label="رجوع">→</button>
+          <div class="hello"><b>لوحة المتصدرين 🏅</b><span>إنت ضد آلاف الشباب العرب — وين ترتيبك؟</span></div>
         </div>
       </div>
 
-      <div class="challenge" style="background:linear-gradient(135deg,#3ECFAA,#1FA886)">
-        <span class="big-ico">🌙</span>
-        <span class="tag">قريبًا</span>
-        <b>تحدي رمضان</b>
-        <p>أقوى تحدي بالسنة: قطع التدخين، تنظيم النوم، وعادات روحانية حلوة طول الشهر الفضيل.</p>
-        <div class="ch-foot">
-          <span>⏳ يبدأ مع أول رمضان</span>
-          <button class="ch-btn" style="margin-right:auto;color:#1FA886" onclick="toast('فعّلنا لك تذكير رمضان 🌙')">ذكّرني</button>
-        </div>
-      </div>
-
-      <div class="challenge" style="background:linear-gradient(135deg,#FFB648,#F08A3C)">
-        <span class="big-ico">❄️</span>
-        <span class="tag">منتهي • شاركت فيه</span>
-        <b>تحدي الشتاء</b>
-        <p>حركة يومية رغم البرد + مشروب دافي بدل الطلبات. خلّصته بنسبة 78%! 👏</p>
-      </div>
-
-      <div class="h2" style="margin-top:6px">🎖️ أوسمتك</div>
-      <div class="badges">
-        <div class="badge"><span class="b-e">🌅</span><span>صايح بدري</span></div>
-        <div class="badge"><span class="b-e">🔥</span><span>أسبوع نار</span></div>
-        <div class="badge"><span class="b-e">💰</span><span>موفّر ذكي</span></div>
-        <div class="badge"><span class="b-e">🐣</span><span>فقّست سنّور</span></div>
-        <div class="badge locked"><span class="b-e">🏔️</span><span>شهر كامل</span></div>
-        <div class="badge locked"><span class="b-e">🦋</span><span>تحوّل كامل</span></div>
-        <div class="badge locked"><span class="b-e">👑</span><span>ملك العادات</span></div>
-        <div class="badge locked"><span class="b-e">🐲</span><span>تنين عملاق</span></div>
-      </div>
+      <p class="lb-sub">🔥 ترتيب هالأسبوع • بيتصفّر كل يوم اثنين</p>
+      <div class="podium" id="lbPodium"></div>
+      <div id="lbList"></div>
     </section>
 
     <!-- ================= STORIES ================= -->
@@ -688,20 +900,20 @@ body{
         <div class="hello"><b>قصص نجاح 🌟</b><span>شباب عرب غيّروا حياتهم — وإنت التالي</span></div>
       </div>
 
-      <div class="story-hero">
+      <div class="story-hero" onclick="openReader('ahmad')">
         <span class="chip" style="background:rgba(255,255,255,.22);color:#fff">⭐ قصة الأسبوع</span>
         <div class="story-person" style="margin-top:12px">
           <div class="av">🧔</div>
           <div><b>أحمد، 26 — عمّان 🇯🇴</b><span>قطع الأرجيلة بعد 8 سنين</span></div>
         </div>
-        <div class="play" onclick="toast('▶️ هون بيشتغل فيديو أحمد (دقيقة ونص)')">▶</div>
+        <div class="play" onclick="event.stopPropagation();openReader('ahmad')">▶</div>
         <p class="story-quote">"أصعب شي كان قعدة الشباب... كيوتين علّمني إني مش مضطر أترك أصحابي، بس أغيّر المكان. صرنا نتقابل عالملعب بدل الكافيه."</p>
         <div style="display:flex;gap:14px;margin-top:14px;font-size:12px;font-weight:800">
           <span>❤️ 12.4K</span><span>💬 891 تعليق</span><span>🔁 2.1K مشاركة</span>
         </div>
       </div>
 
-      <div class="card story-mini">
+      <div class="card story-mini" onclick="openReader('nour')">
         <div class="av" style="background:var(--primary-soft)">👩</div>
         <div>
           <b>نور، 23 — القاهرة 🇪🇬</b>
@@ -710,7 +922,7 @@ body{
       </div>
 
       <div class="lock-zone" id="lockZone">
-        <div class="card story-mini">
+        <div class="card story-mini" onclick="openReader('abdullah')">
           <div class="av" style="background:var(--mint-soft)">🧑</div>
           <div>
             <b>عبدالله، 30 — الرياض 🇸🇦</b>
@@ -718,7 +930,7 @@ body{
           </div>
         </div>
 
-        <div class="card story-mini">
+        <div class="card story-mini" onclick="openReader('layan')">
           <div class="av" style="background:var(--sun-soft)">👱‍♀️</div>
           <div>
             <b>ليان، 21 — بيروت 🇱🇧</b>
@@ -743,12 +955,17 @@ body{
     <section class="screen" id="coach">
       <div class="topbar">
         <div class="hello"><b>المدرب الذكي 🤖</b><span>صاحبك اللي ما بيحكم عليك أبدًا</span></div>
-      </div>
-
-      <div class="dialects">
-        <button class="on" data-d="sham" onclick="setDialect(this)">🇸🇾 شامي</button>
-        <button data-d="masri" onclick="setDialect(this)">🇪🇬 مصري</button>
-        <button data-d="khaliji" onclick="setDialect(this)">🇸🇦 خليجي</button>
+        <div class="dia-dd" id="diaDD">
+          <button class="dia-btn" onclick="toggleDiaMenu(event)">
+            <span id="diaCurrent">🇸🇾 شامي</span>
+            <span class="caret">▾</span>
+          </button>
+          <div class="dia-menu">
+            <button class="on" data-d="sham" data-label="🇸🇾 شامي" onclick="setDialect(this)">🇸🇾 شامي <span class="tick">✓</span></button>
+            <button data-d="masri" data-label="🇪🇬 مصري" onclick="setDialect(this)">🇪🇬 مصري <span class="tick">✓</span></button>
+            <button data-d="khaliji" data-label="🇸🇦 خليجي" onclick="setDialect(this)">🇸🇦 خليجي <span class="tick">✓</span></button>
+          </div>
+        </div>
       </div>
 
       <div class="chat" id="chat">
@@ -773,9 +990,7 @@ body{
 
       <div class="stat-grid">
         <div class="stat"><span class="s-ico">📈</span><b>74%</b><span>تحسّن كلي متراكم</span></div>
-        <div class="stat"><span class="s-ico">💰</span><b>340 ر.س</b><span>وفّرتها هالشهر</span></div>
-        <div class="stat"><span class="s-ico">⚔️</span><b>96</b><span>معركة يومية منجزة</span></div>
-        <div class="stat"><span class="s-ico">😴</span><b>+1.8 س</b><span>زيادة نوم بالمعدل</span></div>
+        <div class="stat"><span class="s-ico">⚔️</span><b class="battles-count">96</b><span>معركة يومية منجزة</span></div>
       </div>
 
       <div class="card">
@@ -805,7 +1020,7 @@ body{
       </div>
 
       <div class="card">
-        <div class="h2">💰 توفيرك آخر 6 أسابيع</div>
+        <div class="h2">⚔️ معاركك آخر 6 أسابيع</div>
         <div class="bars">
           <div class="bar"><i style="height:30%"></i><span>أ1</span></div>
           <div class="bar"><i style="height:42%"></i><span>أ2</span></div>
@@ -814,7 +1029,77 @@ body{
           <div class="bar"><i style="height:78%"></i><span>أ5</span></div>
           <div class="bar"><i style="height:100%"></i><span>أ6</span></div>
         </div>
-        <p class="muted" style="margin-top:10px;text-align:center">🚀 أعلى أسبوع توفير من بداية رحلتك!</p>
+        <p class="muted" style="margin-top:10px;text-align:center">🚀 أكثر أسبوع معارك من بداية رحلتك!</p>
+      </div>
+    </section>
+
+    <!-- ================= PROFILE ================= -->
+    <section class="screen" id="profile">
+      <div class="topbar">
+        <div style="display:flex;align-items:center;gap:10px">
+          <button class="back-btn" onclick="backHome()" aria-label="رجوع">→</button>
+          <div class="hello"><b>ملفّي الشخصي 👤</b><span>رحلتك مع كيوتين</span></div>
+        </div>
+      </div>
+
+      <div class="card profile-head">
+        <div class="pf-avatar">🧑</div>
+        <div class="pf-name">كرم</div>
+        <div class="pf-sub">عضو منذ مارس 2026 • <span id="pfPremium">النسخة المجانية</span></div>
+        <div class="pf-chips">
+          <span class="chip">⭐ المستوى <span class="lvl-num">7</span></span>
+          <span class="chip" style="background:var(--mint-soft);color:#15745C">🐉 سنّور سعيد</span>
+          <span class="chip" style="background:var(--sun-soft);color:#C77800">🔥 3 عادات</span>
+        </div>
+      </div>
+
+      <!-- إحصائيات (انتقلت هون) -->
+      <div class="card" onclick="openStats()" style="cursor:pointer">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+          <div class="h2" style="margin:0">📊 إحصائياتي</div>
+          <span class="chip">عرض الكل ←</span>
+        </div>
+        <div class="pf-stats">
+          <div><b>74%</b><span>تحسّن كلي</span></div>
+          <div><b class="battles-count">96</b><span>معركة منجزة</span></div>
+          <div><b>3</b><span>عادات نشطة</span></div>
+        </div>
+      </div>
+
+      <div class="h2" style="margin:8px 2px 12px">🎖️ أوسمتي <span class="muted" style="font-weight:700">(4 من 8)</span></div>
+      <div class="badges">
+        <div class="badge"><span class="b-e">🌅</span><span>صايح بدري</span></div>
+        <div class="badge"><span class="b-e">🔥</span><span>أسبوع نار</span></div>
+        <div class="badge"><span class="b-e">⚔️</span><span>محارب يومي</span></div>
+        <div class="badge"><span class="b-e">🐣</span><span>فقّست سنّور</span></div>
+        <div class="badge locked"><span class="b-e">🏔️</span><span>شهر كامل</span></div>
+        <div class="badge locked"><span class="b-e">🦋</span><span>تحوّل كامل</span></div>
+        <div class="badge locked"><span class="b-e">👑</span><span>ملك العادات</span></div>
+        <div class="badge locked"><span class="b-e">🐲</span><span>تنين عملاق</span></div>
+      </div>
+
+      <div class="card pf-row" id="pfPremiumRow" onclick="openPremium()">
+        <span class="pf-ico" style="background:linear-gradient(135deg,#FFB648,#F08A3C)">👑</span>
+        <div class="pf-rt"><b>كيوتين بلس</b><span>افتح القصص والمزايا الحصرية</span></div>
+        <span class="pf-arr">←</span>
+      </div>
+
+      <div class="card pf-list">
+        <div class="pf-row" onclick="go('coach', document.querySelectorAll('.nav button')[4])">
+          <span class="pf-ico" style="background:var(--secondary-soft)">🗣️</span>
+          <div class="pf-rt"><b>لهجة المدرب</b><span>شامي</span></div>
+          <span class="pf-arr">←</span>
+        </div>
+        <div class="pf-row" onclick="toast('قريبًا: إعدادات التنبيهات 🔔')">
+          <span class="pf-ico" style="background:var(--primary-soft)">🔔</span>
+          <div class="pf-rt"><b>التنبيهات والتذكيرات</b><span>يومي الساعة 8 المغرب</span></div>
+          <span class="pf-arr">←</span>
+        </div>
+        <div class="pf-row" onclick="toast('شكراً لمشاركتك كيوتين 💜')">
+          <span class="pf-ico" style="background:var(--mint-soft)">📲</span>
+          <div class="pf-rt"><b>شارك كيوتين مع صحابك</b><span>خلّيهم يبدأوا رحلتهم</span></div>
+          <span class="pf-arr">←</span>
+        </div>
       </div>
     </section>
 
@@ -889,6 +1174,12 @@ body{
     </div>
   </div>
 
+  <!-- ============ STORY READER ============ -->
+  <div class="reader" id="reader">
+    <button class="reader-close" onclick="closeReader()">✕</button>
+    <div class="reader-feed" id="readerFeed"></div>
+  </div>
+
   <div class="toast" id="toast">تم! 🎉</div>
 
   <!-- ============ BOTTOM NAV ============ -->
@@ -911,7 +1202,8 @@ function go(id, btn){
   document.getElementById('fab').style.display = (id==='habits') ? 'flex' : 'none';
   document.querySelector('.screens').scrollTop = 0;
 }
-function openStats(){ go('stats', null); }   // إحصائيات بدون تبويب ثابت
+function openStats(){ go('stats', null); }     // إحصائيات بدون تبويب ثابت
+function openProfile(){ go('profile', null); }  // الملف الشخصي بدون تبويب ثابت
 function backHome(){
   const homeBtn = document.querySelector('.nav button');
   go('home', homeBtn);
@@ -926,43 +1218,414 @@ function toast(msg){
   toastT = setTimeout(()=>t.classList.remove('show'), 2400);
 }
 
-/* ---------- points & battles ---------- */
-let pts = 1240;
+/* ---------- XP & مستويات ---------- */
+/* تكلفة الصعود من مستوى L = 300 + (L-1)*100 ، والمستوى مشتق من إجمالي الـ XP */
+const LV_BASE = 300, LV_STEP = 100;
+function lvCost(L){ return LV_BASE + (L-1)*LV_STEP; }
+function levelStats(total){
+  let lvl = 1, acc = 0;
+  while(total >= acc + lvCost(lvl)){ acc += lvCost(lvl); lvl++; }
+  return { level: lvl, into: total - acc, span: lvCost(lvl) };
+}
+const DRAGON_STAGES = [
+  {min:1,  name:'بيضة عم تتشقّق'},
+  {min:3,  name:'سنّور حديث الفقس'},
+  {min:6,  name:'تنين صغير سعيد'},
+  {min:10, name:'تنين يافع قوي'},
+  {min:15, name:'تنين أسطوري 🔥'}
+];
+function dragonStage(level){
+  let s = DRAGON_STAGES[0];
+  DRAGON_STAGES.forEach(d=>{ if(level >= d.min) s = d; });
+  return s.name;
+}
+let totalXp = parseInt(localStorage.getItem('cuteen_xp') || '3920', 10);
+function renderLevel(){
+  const s = levelStats(totalXp);
+  document.getElementById('pts').textContent = totalXp.toLocaleString('en');
+  const pct = Math.max(4, Math.round(s.into / s.span * 100));
+  document.getElementById('xpFill').style.width = pct + '%';
+  document.getElementById('xpTxt').innerHTML =
+    `<span>${s.into} / ${s.span} XP</span><span>المستوى ${s.level+1} قريب! 🎉</span>`;
+  document.getElementById('dragonLvl').textContent = `المستوى ${s.level} • ${dragonStage(s.level)}`;
+  document.querySelectorAll('.lvl-num').forEach(e=> e.textContent = s.level);
+}
+function awardXp(amount){
+  const before = levelStats(totalXp).level;
+  totalXp = Math.max(0, totalXp + amount);
+  localStorage.setItem('cuteen_xp', totalXp);
+  renderLevel();
+  renderLeaderboard();
+  const after = levelStats(totalXp).level;
+  if(after > before){
+    setTimeout(()=> toast('🎉 وصلت المستوى ' + after + '! سنّور كبر معك 🐉'), 750);
+  }
+  dragonReact();
+}
+
+/* ---------- المعارك ---------- */
+/* عدّاد المعارك المنجزة — تراكمي ومحفوظ بين الجلسات */
+let battlesDone = parseInt(localStorage.getItem('cuteen_battles') || '96', 10);
+function renderBattles(){
+  document.querySelectorAll('.battles-count').forEach(el=>{
+    el.textContent = battlesDone.toLocaleString('en');
+  });
+}
 function toggleBattle(el, p){
   const done = el.classList.toggle('done');
-  pts += done ? p : -p;
-  document.getElementById('pts').textContent = pts.toLocaleString('en');
-  if(done){
-    toast('+' + p + ' نقطة! سنّور مبسوط منك 🐉💜');
-    dragonReact();
-  }
+  battlesDone += done ? 1 : -1;
+  localStorage.setItem('cuteen_battles', battlesDone);
+  renderBattles();
+  awardXp(done ? p : -p);
+  if(done) toast('+' + p + ' XP! معركة #' + battlesDone + ' بالجيب 🐉💜');
 }
+renderBattles();
 
 /* ---------- dragon ---------- */
 const dragonLines = [
   'إنت بطل! خلينا نكمّل سوا 💪',
   'حاسس إني عم كبر بفضلك 🥹',
-  'يووو! نقاطك عم تطير ⭐',
+  'يووو! الـ XP عم يطير ⭐',
   'حتى لو تعثرت، أنا معك 💜',
-  'قرّبنا عالمستوى 8! 🎉'
+  'قرّبنا عالمستوى الجاي! 🎉'
 ];
 function dragonReact(){
   const say = document.getElementById('dragonSay');
   say.textContent = dragonLines[Math.floor(Math.random()*dragonLines.length)];
-  const xp = document.getElementById('xpFill');
-  const cur = parseFloat(xp.style.width || '62');
-  xp.style.width = Math.min(cur + 4, 100) + '%';
 }
+
+/* ---------- لوحة المتصدرين ---------- */
+const RIVALS = [
+  {n:'سلطان العتيبي', av:'🧔🏻', f:'🇸🇦', xp:9240},
+  {n:'مريم حسن',     av:'👩🏻', f:'🇪🇬', xp:8710},
+  {n:'يزن خالد',     av:'🧑🏻', f:'🇯🇴', xp:8050},
+  {n:'لمى ناصر',     av:'👱🏻‍♀️', f:'🇱🇧', xp:7320},
+  {n:'فهد القحطاني', av:'🧑🏽', f:'🇸🇦', xp:6480},
+  {n:'دانة',         av:'👩🏻', f:'🇰🇼', xp:5790},
+  {n:'كريم سمير',    av:'🧔🏽', f:'🇪🇬', xp:5210},
+  {n:'حلا',          av:'👩🏻', f:'🇸🇾', xp:4830},
+  {n:'عمر',          av:'🧑🏻', f:'🇯🇴', xp:4510},
+  {n:'تالا',         av:'👱🏻‍♀️', f:'🇱🇧', xp:4180},
+  {n:'بدر',          av:'🧔🏻', f:'🇸🇦', xp:4020},
+  {n:'ريم',          av:'👩🏻', f:'🇦🇪', xp:3760},
+  {n:'محمود',        av:'🧑🏽', f:'🇪🇬', xp:3550},
+  {n:'جنى',          av:'👩🏻', f:'🇯🇴', xp:3380},
+  {n:'وليد',         av:'🧔🏻', f:'🇸🇾', xp:3120},
+  {n:'سيف',          av:'🧑🏻', f:'🇧🇭', xp:2890}
+];
+function lbData(){
+  const me = {n:'كرم (أنت)', av:'🧑🏻', f:'🇯🇴', xp: totalXp, me:true};
+  const all = RIVALS.concat([me]).sort((a,b)=> b.xp - a.xp);
+  all.forEach((u,i)=> u.rank = i+1);
+  return all;
+}
+function lbRow(u){
+  return `<div class="lb-row${u.me?' me':''}">
+    <span class="lb-rank">${u.rank}</span>
+    <span class="lb-av">${u.av}</span>
+    <div class="lb-nm"><b>${u.n} ${u.f}</b><span>المستوى ${levelStats(u.xp).level}</span></div>
+    <span class="lb-xp">${u.xp.toLocaleString('en')} XP</span>
+  </div>`;
+}
+function renderLeaderboard(){
+  const all = lbData();
+  const me = all.find(u=>u.me);
+  document.querySelectorAll('.my-rank').forEach(e=> e.textContent = me.rank);
+
+  const prev = document.getElementById('lbPreview');
+  if(prev){
+    prev.innerHTML = all.slice(0,3).map((u,i)=>
+      `<div class="lb-mini"><span class="m-medal">${['🥇','🥈','🥉'][i]}</span>`+
+      `<span class="m-av">${u.av}</span><b>${u.n.split(' ')[0]}</b></div>`).join('');
+  }
+
+  const pod = document.getElementById('lbPodium');
+  if(pod){
+    const t = all.slice(0,3);
+    pod.innerHTML = [t[1], t[0], t[2]].map(u=>{
+      const cls = 'p' + u.rank;
+      const medal = ['','🥇','🥈','🥉'][u.rank];
+      return `<div class="pod ${cls}">
+        <span class="pod-av">${u.av}</span>
+        <b>${u.n.split(' ')[0]} ${u.f}</b>
+        <span class="pod-xp">${u.xp.toLocaleString('en')} XP</span>
+        <div class="pod-bar"><span class="pod-medal">${medal}</span><span class="pod-rank">${u.rank}</span></div>
+      </div>`;
+    }).join('');
+  }
+
+  const list = document.getElementById('lbList');
+  if(!list) return;
+  const rest = all.slice(3);
+  if(isPremium){
+    list.innerHTML = rest.map(lbRow).join('');
+  } else {
+    const teaser = rest.slice(0,5).map(lbRow).join('');
+    list.innerHTML = `
+      <div class="lb-locked">
+        <div class="lb-blur">${teaser}</div>
+        <div class="lb-lock">
+          <div class="premium-card">
+            <span class="crown">👑</span>
+            <b>إنت رقم #${me.rank} بين +50 ألف عربي!</b>
+            <p>شوف الترتيب الكامل، تابع منافسينك، واطلع للقمة 🏆<br>افتح اللوحة كاملة مع <b style="display:inline;color:#FFB648">كيوتين بلس</b></p>
+            <button class="btn gold" onclick="openPremium()">👑 فعّل اشتراكك</button>
+          </div>
+        </div>
+      </div>
+      ${lbRow(me).replace('lb-row me','lb-row me pinned')}`;
+  }
+}
+function openLeaderboard(){ renderLeaderboard(); go('leaderboard', null); }
+function backToChallenges(){ go('challenges', document.querySelectorAll('.nav button')[2]); }
+
+/* ---------- التحديات ---------- */
+const CHALLENGES = [
+  {
+    id:'exams', emoji:'📚', grad:'linear-gradient(135deg,#7C6CF0,#5B4BD6)', accent:'#5B4BD6',
+    title:'تحدي موسم الامتحانات',
+    tagline:'14 يوم بدون سهر فوق 12 بالليل + ساعتين مذاكرة مركّزة',
+    desc:'إنت وآلاف الطلاب العرب سوا!',
+    total:14, daysLeft:8, task:'ذاكرت ساعتين + نمت قبل 12 🌙', xpPerDay:25,
+    participants:8420, status:'active', joined:true, done:6,
+    avatars:['🧑','👩','🧔','👱‍♀️'],
+    milestones:[
+      {day:3,  ico:'🎖️', label:'وسام «بدأت بقوة»', reward:'badge'},
+      {day:7,  ico:'⚡', label:'+100 XP إضافية',   reward:'xp', xp:100},
+      {day:14, ico:'🐲', label:'شكل حصري لسنّور',  reward:'skin'}
+    ],
+    rivals:[
+      {n:'سلطان', av:'🧔🏻', f:'🇸🇦', d:13},
+      {n:'مريم',  av:'👩🏻', f:'🇪🇬', d:12},
+      {n:'يزن',   av:'🧑🏻', f:'🇯🇴', d:11},
+      {n:'لمى',   av:'👱🏻‍♀️', f:'🇱🇧', d:9},
+      {n:'فهد',   av:'🧑🏽', f:'🇸🇦', d:7},
+      {n:'دانة',  av:'👩🏻', f:'🇰🇼', d:4},
+      {n:'كريم',  av:'🧔🏽', f:'🇪🇬', d:3}
+    ]
+  },
+  {
+    id:'ramadan', emoji:'🌙', grad:'linear-gradient(135deg,#3ECFAA,#1FA886)', accent:'#1FA886',
+    title:'تحدي رمضان',
+    tagline:'قطع التدخين، تنظيم النوم، وعادات روحانية حلوة طول الشهر الفضيل',
+    desc:'أقوى تحدي بالسنة 🌙',
+    total:30, daysLeft:null, task:'التزمت بعاداتك الروحانية اليوم 🤲', xpPerDay:30,
+    participants:15600, status:'soon', joined:false, done:0,
+    avatars:['🧕','🧔','🧑'],
+    milestones:[
+      {day:7,  ico:'🌱', label:'وسام الأسبوع الأول', reward:'badge'},
+      {day:15, ico:'⚡', label:'+200 XP', reward:'xp', xp:200},
+      {day:30, ico:'👑', label:'لقب «بطل رمضان»', reward:'skin'}
+    ],
+    rivals:[]
+  },
+  {
+    id:'winter', emoji:'❄️', grad:'linear-gradient(135deg,#FFB648,#F08A3C)', accent:'#F08A3C',
+    title:'تحدي الشتاء',
+    tagline:'حركة يومية رغم البرد + مشروب دافي بدل الطلبات',
+    desc:'خلّصته بنسبة 78% 👏',
+    total:14, daysLeft:0, task:'تحرّكت اليوم رغم البرد ☃️', xpPerDay:20,
+    participants:6240, status:'done', joined:true, done:11,
+    avatars:['🧑','👩','🧔'],
+    milestones:[
+      {day:3,  ico:'🎖️', label:'وسام «بدأت بقوة»', reward:'badge'},
+      {day:7,  ico:'⚡', label:'+100 XP', reward:'xp', xp:100},
+      {day:14, ico:'🏔️', label:'وسام «شهر كامل»', reward:'skin'}
+    ],
+    rivals:[
+      {n:'سلطان', av:'🧔🏻', f:'🇸🇦', d:14},
+      {n:'مريم',  av:'👩🏻', f:'🇪🇬', d:13},
+      {n:'يزن',   av:'🧑🏻', f:'🇯🇴', d:12}
+    ]
+  }
+];
+function chById(id){ return CHALLENGES.find(c=>c.id===id); }
+function chSave(){
+  const m = {};
+  CHALLENGES.forEach(c=> m[c.id] = {joined:c.joined, done:c.done, participants:c.participants});
+  localStorage.setItem('cuteen_ch', JSON.stringify(m));
+}
+function chLoad(){
+  let m; try{ m = JSON.parse(localStorage.getItem('cuteen_ch')||'{}'); }catch(e){ m = {}; }
+  CHALLENGES.forEach(c=>{
+    if(m[c.id]){ c.joined = m[c.id].joined; c.done = m[c.id].done; c.participants = m[c.id].participants; }
+  });
+}
+chLoad();
+
+function chTag(c){
+  if(c.status==='active') return '🔥 شغّال الآن • باقي ' + c.daysLeft + ' يوم';
+  if(c.status==='soon')   return '⏳ قريبًا';
+  return '✅ منتهي • نسبتك ' + Math.round(c.done/c.total*100) + '%';
+}
+function renderChallenges(){
+  const wrap = document.getElementById('chList');
+  if(!wrap) return;
+  wrap.innerHTML = CHALLENGES.map(c=>{
+    const pct = Math.round(c.done/c.total*100);
+    let prog = '';
+    if(c.joined && c.status!=='soon'){
+      prog = `<div class="ch-prog"><i style="width:${pct}%"></i></div>
+              <div class="ch-prog-tx">اليوم ${c.done} من ${c.total} • ${pct}%</div>`;
+    }
+    let btn;
+    if(c.status==='soon')        btn = `<button class="ch-btn" style="color:${c.accent}" onclick="event.stopPropagation();remindChallenge('${c.id}')">🔔 ذكّرني</button>`;
+    else if(c.status==='done')   btn = `<button class="ch-btn" style="color:${c.accent}" onclick="event.stopPropagation();openChallenge('${c.id}')">النتيجة ←</button>`;
+    else if(c.joined)            btn = `<button class="ch-btn" style="color:${c.accent}" onclick="event.stopPropagation();openChallenge('${c.id}')">افتح التحدي ←</button>`;
+    else                         btn = `<button class="ch-btn" style="color:${c.accent}" onclick="event.stopPropagation();joinChallenge('${c.id}')">+ انضم للتحدي</button>`;
+    const avs = c.avatars.map(a=>`<span>${a}</span>`).join('');
+    return `<div class="challenge${c.status==='done'?' done-ch':''}" style="background:${c.grad}" onclick="openChallenge('${c.id}')">
+      <span class="big-ico">${c.emoji}</span>
+      <span class="tag">${chTag(c)}</span>
+      <b>${c.title}</b>
+      <p>${c.tagline}. ${c.desc}</p>
+      ${prog}
+      <div class="ch-foot">
+        <div class="avatars">${avs}</div>
+        <span>+${c.participants.toLocaleString('en')} مشارك</span>
+        <span style="margin-right:auto"></span>${btn}
+      </div>
+    </div>`;
+  }).join('');
+}
+function remindChallenge(id){
+  const c = chById(id);
+  toast('فعّلنا لك تذكير ' + c.title.replace('تحدي ','') + ' ' + c.emoji);
+}
+function joinChallenge(id){
+  const c = chById(id);
+  if(c.joined) return openChallenge(id);
+  c.joined = true; c.participants += 1; c.done = 0;
+  chSave();
+  awardXp(10);
+  toast('انضميت للتحدي! +10 XP 🎉 صرتو ' + c.participants.toLocaleString('en') + ' مشارك');
+  renderChallenges();
+  openChallenge(id);
+}
+function chRanking(c){
+  const me = {n:'أنت', av:'🧑🏻', f:'🇯🇴', d:c.done, me:true};
+  const all = c.rivals.concat([me]).sort((a,b)=> b.d - a.d);
+  all.forEach((u,i)=> u.rank = i+1);
+  return all;
+}
+let chOpen = null;
+function openChallenge(id){ chOpen = id; renderChallengeDetail(id); go('chDetail', null); }
+function renderChallengeDetail(id){
+  const c = chById(id);
+  document.getElementById('chdTitle').textContent = c.title;
+  const pct = Math.round(c.done/c.total*100);
+  const finished = c.done >= c.total;
+
+  // dots
+  let dots = '';
+  for(let i=1;i<=c.total;i++){
+    const cls = i<=c.done ? 'fill' : (i===c.done+1 && c.status==='active' ? 'today' : '');
+    dots += `<i class="${cls}">${i<=c.done?'✓':''}</i>`;
+  }
+
+  // check-in card
+  let ciCard;
+  if(c.status==='soon'){
+    ciCard = `<button class="ci-big join" onclick="joinChallenge('${c.id}')">🔔 يبدأ مع أول رمضان — ذكّرني</button>`;
+  } else if(!c.joined){
+    ciCard = `<button class="ci-big join" onclick="joinChallenge('${c.id}')">+ انضم للتحدي</button>`;
+  } else if(finished){
+    ciCard = `<button class="ci-big full" disabled>🎉 خلّصت التحدي بنسبة ${pct}%!</button>`;
+  } else {
+    ciCard = `<div class="ci-task">مهمة اليوم: ${c.task}</div>
+      <button class="ci-big" id="ciBtn" onclick="checkinChallenge('${c.id}')">✅ سجّل مهمة اليوم • +${c.xpPerDay} XP</button>`;
+  }
+
+  // milestones
+  const ms = c.milestones.map(m=>{
+    const got = c.done >= m.day;
+    const cls = got ? 'got' : 'lock';
+    const st = got ? '✅' : '🔒';
+    return `<div class="mstone ${cls}">
+      <span class="m-ic">${m.ico}</span>
+      <div class="m-bd"><b>${m.label}</b><span>عند اليوم ${m.day}</span></div>
+      <span class="m-st">${st}</span>
+    </div>`;
+  }).join('');
+
+  // in-challenge leaderboard
+  let lb = '';
+  if(c.rivals.length){
+    const rank = chRanking(c);
+    lb = rank.slice(0,8).map(u=>`
+      <div class="lb-row${u.me?' me':''}">
+        <span class="lb-rank">${u.rank}</span>
+        <span class="lb-av">${u.av}</span>
+        <div class="lb-nm"><b>${u.n} ${u.f||''}</b><span>${u.d} يوم منجز</span></div>
+        <span class="lb-xp">${u.d}/${c.total}</span>
+      </div>`).join('');
+    lb = `<div class="h2" style="margin:18px 2px 12px">🏅 ترتيب المشاركين</div>${lb}`;
+  }
+
+  document.getElementById('chdBody').innerHTML = `
+    <div class="chd-hero" style="background:${c.grad}">
+      <span class="big-ico">${c.emoji}</span>
+      <span class="tag">${chTag(c)}</span>
+      <h3>${c.title}</h3>
+      <p>${c.tagline}</p>
+      <div class="chd-meta">
+        <div class="avatars">${c.avatars.map(a=>`<span>${a}</span>`).join('')}</div>
+        <span>+${c.participants.toLocaleString('en')} مشارك</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="h2">📈 تقدّمك</div>
+      <div class="ch-prog-tx" style="color:var(--ink);font-size:14px;margin:2px 0 6px">اليوم ${c.done} من ${c.total} • ${pct}%</div>
+      <div class="prog-big"><i style="width:${pct}%"></i></div>
+      <div class="dots">${dots}</div>
+      ${ciCard}
+    </div>
+
+    <div class="h2" style="margin:18px 2px 12px">🏆 محطّات ومكافآت</div>
+    ${ms}
+    ${lb}`;
+}
+function checkinChallenge(id){
+  const c = chById(id);
+  if(c.done >= c.total) return;
+  const btn = document.getElementById('ciBtn');
+  c.done += 1;
+  chSave();
+  awardXp(c.xpPerDay);
+
+  // milestone hit?
+  const hit = c.milestones.find(m=>m.day===c.done);
+  if(hit){
+    if(hit.reward==='xp' && hit.xp){
+      awardXp(hit.xp);
+      setTimeout(()=> toast('🏆 محطّة اليوم ' + hit.day + '! ' + hit.label), 400);
+    } else if(hit.reward==='skin'){
+      setTimeout(()=> toast('🐲 فتحت ' + hit.label + '! إنجاز ضخم'), 400);
+    } else {
+      setTimeout(()=> toast('🎖️ فتحت ' + hit.label + '!'), 400);
+    }
+  } else {
+    toast('يومك انحسب! 🔥 اليوم ' + c.done + ' من ' + c.total);
+  }
+
+  // brief flash then re-render
+  if(btn){ btn.classList.add('flash'); btn.textContent = '🔥 ممتاز! انحسب يومك'; btn.disabled = true; }
+  setTimeout(()=>{ renderChallengeDetail(id); renderChallenges(); }, 1100);
+}
+
 function petDragon(e){
   const d = document.getElementById('dragon');
   d.classList.add('pet');
   setTimeout(()=>d.classList.remove('pet'), 350);
+  const stage = d.closest('.dragon-stage');
+  const r = stage.getBoundingClientRect();
   const h = document.createElement('span');
   h.className = 'heart-burst';
   h.textContent = ['💜','💖','✨','🥰'][Math.floor(Math.random()*4)];
-  h.style.left = (e.offsetX + 130) + 'px';
+  h.style.left = (e.clientX - r.left - 11) + 'px';
   h.style.top = '90px';
-  e.target.closest('.dragon-stage').appendChild(h);
+  stage.appendChild(h);
   setTimeout(()=>h.remove(), 1000);
   dragonReact();
 }
@@ -1111,8 +1774,9 @@ function finishWizard(){
   const trigNames = wiz.trigs.map(id=>TRIGGERS.find(t=>t.id===id).t).join(' + ');
   const bgs = ['var(--primary-soft)','var(--secondary-soft)','var(--mint-soft)','var(--sun-soft)'];
   const bg = bgs[Math.floor(Math.random()*bgs.length)];
-  document.querySelector('#habits .topbar').insertAdjacentHTML('afterend', `
-    <div class="card habit-card">
+  const topbar = document.querySelector('#habits .topbar');
+  topbar.insertAdjacentHTML('afterend', `
+    <div class="card habit-card" data-success="0" data-total="0" data-logged="">
       <div class="habit-head">
         <div class="habit-emoji" style="background:${bg}">${wiz.cat.emoji}</div>
         <div><b>${wiz.habit}</b><span>المحفّز: ${trigNames}</span></div>
@@ -1122,12 +1786,16 @@ function finishWizard(){
         <span class="arrow">←</span>
         <span class="to">${wiz.alt.t} ${wiz.alt.ico}</span>
       </div>
-      <div class="mini-bar"><i style="width:3%"></i></div>
-      <div class="habit-foot"><span>يوم 1 — بداية جديدة 🌱</span><span>سنّور متحمس! 🐉</span></div>
+      <div class="mini-bar"><i></i></div>
+      <div class="habit-foot"><span class="imp"></span><span class="days"></span></div>
+      <div class="checkin"></div>
     </div>`);
+  const newCard = topbar.nextElementSibling;
+  updateHabitStats(newCard);
+  renderCheckin(newCard);
   document.getElementById('wizard').classList.remove('open');
-  toast('أضفنا عادتك الجديدة! سنّور متحمس 🐉🎉');
-  dragonReact();
+  toast('أضفنا عادتك الجديدة! +20 XP 🐉🎉');
+  awardXp(20);
 }
 document.getElementById('wizard').addEventListener('click', e=>{
   if(e.target.id==='wizard') e.target.classList.remove('open');
@@ -1135,10 +1803,16 @@ document.getElementById('wizard').addEventListener('click', e=>{
 
 /* ---------- coach ---------- */
 let dialect = 'sham';
+function toggleDiaMenu(e){
+  e.stopPropagation();
+  document.getElementById('diaDD').classList.toggle('open');
+}
 function setDialect(btn){
-  document.querySelectorAll('.dialects button').forEach(b=>b.classList.remove('on'));
+  document.querySelectorAll('.dia-menu button').forEach(b=>b.classList.remove('on'));
   btn.classList.add('on');
   dialect = btn.dataset.d;
+  document.getElementById('diaCurrent').textContent = btn.dataset.label;
+  document.getElementById('diaDD').classList.remove('open');
   const greet = {
     sham:   'تمام! هلق منحكي شامي 😄 شو ببالك؟',
     masri:  'ماشي يا باشا! من دلوقتي هكلمك مصري 😄 قولّي عامل إيه؟',
@@ -1146,20 +1820,24 @@ function setDialect(btn){
   };
   botSay(greet[dialect]);
 }
+document.addEventListener('click', e=>{
+  const dd = document.getElementById('diaDD');
+  if(dd && dd.classList.contains('open') && !dd.contains(e.target)) dd.classList.remove('open');
+});
 const userMsgs = ['نفسي بأرجيلة 😩','فوّت 3 أيام ورا بعض','ما عندي دافع أذاكر'];
 const replies = {
   sham: [
-    'طبيعي تيجيك الرغبة، هاد مش ضعف 💜 جرّب هلق: قوم اشرب مي باردة وامشي 5 دقايق بس. الرغبة بتروح خلال 10 دقايق، صدقني. وتذكّر: وفّرت 340 ريال لهلق! 🔥',
+    'طبيعي تيجيك الرغبة، هاد مش ضعف 💜 جرّب هلق: قوم اشرب مي باردة وامشي 5 دقايق بس. الرغبة بتروح خلال 10 دقايق، صدقني. وتذكّر: عندك 96 معركة منجزة لهلق! 🔥',
     'وشو يعني؟ 😄 ولا شي خرب! تقدّمك الـ 74% لساته محلّه. الـ 3 أيام هي استراحة مش فشل. خلينا نرجع بمعركة وحدة صغيرة بس اليوم — شو رأيك بمشوار 10 دقايق؟',
     'افهمك والله، المواد التقيلة بتقتل الهمة 😅 جرّب قاعدة الـ 10 دقايق: افتح الكتاب وذاكر 10 دقايق بس وخلص. 9 مرات من 10 رح تكمّل لحالك. سنّور رح يكون فخور فيك 🐉'
   ],
   masri: [
-    'عادي خالص متقلقش 💜 اعملّي حاجة دلوقتي: اشرب مية ساقعة واتمشى 5 دقايق. الرغبة دي بتعدي في 10 دقايق والله. وافتكر: انت وفرت 340 جنيه الشهر ده! 🔥',
+    'عادي خالص متقلقش 💜 اعملّي حاجة دلوقتي: اشرب مية ساقعة واتمشى 5 دقايق. الرغبة دي بتعدي في 10 دقايق والله. وافتكر: انت كسبت 96 معركة لحد دلوقتي! 🔥',
     'ولا يهمك يا صاحبي 😄 محصلش حاجة! تقدمك الـ 74% لسه موجود زي ما هو. الـ 3 أيام دي بريك مش فشل. نرجع بمعركة صغيرة واحدة بس النهارده — إيه رأيك في مشوار 10 دقايق؟',
     'فاهمك والله، المواد التقيلة بتكسّر الهمة 😅 جرب قاعدة الـ 10 دقايق: افتح الكتاب وذاكر 10 دقايق بس وخلاص. 9 مرات من 10 هتكمل لوحدك. سنّور هيبقى فخور بيك 🐉'
   ],
   khaliji: [
-    'طبيعي تجيك الرغبة، ذا مو ضعف 💜 سوّ لي شي الحين: اشرب موية باردة وتمشَّ 5 دقايق بس. الرغبة تروح خلال 10 دقايق، صدقني. وتذكّر: وفّرت 340 ريال للحين! 🔥',
+    'طبيعي تجيك الرغبة، ذا مو ضعف 💜 سوّ لي شي الحين: اشرب موية باردة وتمشَّ 5 دقايق بس. الرغبة تروح خلال 10 دقايق، صدقني. وتذكّر: عندك 96 معركة منجزة للحين! 🔥',
     'ولا يهمك يا بعدهم 😄 ما صار شي! تقدمك الـ 74% باقي مكانه. الـ 3 أيام استراحة مو فشل. خلنا نرجع بمعركة وحدة صغيرة بس اليوم — وش رايك بمشوار 10 دقايق؟',
     'أفهمك والله، المواد الثقيلة تكسر الخاطر 😅 جرّب قاعدة الـ 10 دقايق: افتح الكتاب وذاكر 10 دقايق بس وخلاص. 9 من 10 مرات بتكمل بروحك. سنّور بيفتخر فيك 🐉'
   ]
@@ -1198,6 +1876,12 @@ function subscribe(){
   document.getElementById('lockZone').classList.add('unlocked');
   toast('أهلًا فيك بكيوتين بلس! 👑✨');
   dragonReact();
+  document.getElementById('pfPremium').textContent = 'مشترك بلس 👑';
+  const prow = document.getElementById('pfPremiumRow');
+  prow.querySelector('.pf-rt').innerHTML = '<b>كيوتين بلس</b><span>أنت مشترك — مزايا كاملة 🎉</span>';
+  prow.onclick = null; prow.style.cursor = 'default';
+  renderLeaderboard();
+  if(document.getElementById('reader').classList.contains('open')) openReader('abdullah');
 }
 function shareStory(){
   if(isPremium) toast('قريبًا: شارك قصتك مع مجتمع كيوتين 💜');
@@ -1207,12 +1891,217 @@ document.getElementById('premium').addEventListener('click', e=>{
   if(e.target.id==='premium') e.target.classList.remove('open');
 });
 
+/* ---------- story reader (full-screen feed) ---------- */
+const STORIES = [
+  {id:'ahmad', name:'أحمد', age:26, city:'عمّان', flag:'🇯🇴', av:'🧔',
+   grad:'linear-gradient(160deg,#7C6CF0,#FF7A9E)', badge:'⭐ قصة الأسبوع', video:true,
+   sub:'قطع الأرجيلة بعد 8 سنين', likes:12400, comments:891, shares:'2.1K',
+   text:`بعد 8 سنين أرجيلة يومية... قررت أوقف. أصعب شي ما كان النيكوتين — كان قعدة الشباب. كل يوم المغرب نجتمع عالكافيه، والأرجيلة جزء من الطقس.
+
+كيوتين علّمني إني مش مضطر أترك أصحابي، بس أغيّر المكان. صرنا نتقابل عالملعب نلعب كرة بدل الكافيه. أول أسبوع كان صعب، بس سنّور كان معي كل يوم 🐉
+
+اليوم صار لي 4 أشهر بدون أرجيلة، ووفّرت أكتر من 600 دينار. وأهم شي — نَفَسي رجع، وصرت ألعب كرة ساعة كاملة بدون ما أتعب 💪`,
+   cmts:[
+     {av:'👨', name:'محمود', txt:'والله ملهمني! أنا كمان نفسي بطّل. شكرًا إلك 🙏', likes:'234'},
+     {av:'👩', name:'رنا', txt:'أخوي ترك من شهر بنفس الطريقة، غيّروا القعدة عالنادي 💪', likes:'98'},
+     {av:'🧑', name:'سامر', txt:'الجزئية يلي حكيت عنها عن قعدة الشباب هي بالضبط مشكلتي 😅', likes:'156'}
+   ]},
+  {id:'nour', name:'نور', age:23, city:'القاهرة', flag:'🇪🇬', av:'👩',
+   grad:'linear-gradient(160deg,#FF7A9E,#FFB648)', sub:'من 9 ساعات تيك توك لـ 3 ساعات',
+   likes:8700, comments:412, shares:'934',
+   text:`كنت بقعد 9 ساعات على تيك توك كل يوم. حرفيًا تسعة! كنت بفتح التطبيق وأنا مش حاسة، وأخش ألاقي نص اليوم راح.
+
+أول حاجة عملتها مع كيوتين إني شيلت الموبايل من الأوضة بالليل. والمدرب الذكي اقترحلي أحط بودكاست بدل الريلز. دلوقتي بقالي شهرين على 3 ساعات بس، وخلصت أول كورس تصميم في حياتي! 🎨
+
+مش بقول الموضوع سهل، بس لما شفت تنيني بيكبر كل ما أقلل، حسّيت إني بكبر معاه 🐉`,
+   cmts:[
+     {av:'👧', name:'مريم', txt:'9 ساعات؟ ده أنا كمان كده بالظبط 😭 محتاجة أبدأ', likes:'301'},
+     {av:'🧑', name:'كريم', txt:'فكرة الموبايل بره الأوضة غيرت حياتي فعلًا', likes:'87'}
+   ]},
+  {id:'abdullah', name:'عبدالله', age:30, city:'الرياض', flag:'🇸🇦', av:'🧑', premium:true,
+   grad:'linear-gradient(160deg,#3ECFAA,#1FA886)', sub:'هزم التأجيل وترقّى بالشغل',
+   likes:6100, comments:288, shares:'710',
+   text:`التأجيل كان ماخذ مني وظيفتين. حرفيًا. كنت أأجل المهام لين تتراكم وتطفش، وبعدها أنهار.
+
+قاعدة الـ 10 دقايق اللي تعلمتها بكيوتين غيّرت كل شي — بس قول لنفسك "عشر دقايق وبس"، وغالبًا بتكمّل. أصعب جزء هو البداية، مو الشغل نفسه.
+
+قبل شهر ترقّيت بوظيفتي 🎉 مديري قال إن إنتاجيتي تغيّرت 180 درجة. كل ذا من عادة وحدة صغيرة.`,
+   cmts:[
+     {av:'🧔', name:'فهد', txt:'قاعدة الـ10 دقايق فعلًا سحر، مجربها 🔥', likes:'142'}
+   ]},
+  {id:'layan', name:'ليان', age:21, city:'بيروت', flag:'🇱🇧', av:'👱‍♀️', premium:true,
+   grad:'linear-gradient(160deg,#FFB648,#FF7A9E)', sub:'من السهر لـ4 الفجر لنوم منتظم',
+   likes:5300, comments:198, shares:'520',
+   text:`كنت إسهر لـ 4 الفجر كل يوم. أحكي لحالي "بس خمس دقايق عالتلفون" وفجأة بتطلع الشمس.
+
+النوم المتأخر خرّب جامعتي — كنت إفوّت كل المحاضرات الصبحية. مع كيوتين بلشت بقاعدة الساعة 11: وضع الطيران + نور خافت. أول أسبوع ما نمت، بس جسمي تعوّد.
+
+هلق بنام 11 وصرت إلحق محاضراتي الصبحية كلها 🌅 ومعدّلي طلع! حتى بشرتي صارت أحسن 😅`,
+   cmts:[
+     {av:'👩', name:'تالا', txt:'بشرتك صارت أحسن — هاد بالظبط يلي صار معي 🙌', likes:'76'}
+   ]}
+];
+let likedSet = new Set();
+function fmtK(n){ return n>=1000 ? (n/1000).toFixed(1).replace('.0','')+'K' : n; }
+function cmtHTML(c){
+  return `<div class="cmt"><div class="c-av">${c.av}</div><div class="c-body">
+      <div class="c-bubble"><b>${c.name}</b><p>${c.txt}</p></div>
+      <div class="c-meta"><span>👍 ${c.likes||0}</span><span>رد</span></div>
+    </div></div>`;
+}
+function storyPageHTML(s, hideHint){
+  const liked = likedSet.has(s.id);
+  const likeN = s.likes + (liked?1:0);
+  return `<div class="story-page" id="sp-${s.id}">
+    <div class="sp-hero" style="background:${s.grad}">
+      ${s.badge?`<span class="sp-badge">${s.badge}</span>`:''}
+      <div class="sp-person">
+        <div class="av">${s.av}</div>
+        <div><b>${s.name}، ${s.age} — ${s.city} ${s.flag}</b><span>${s.sub}</span></div>
+      </div>
+      ${s.video?`<div class="sp-play" onclick="toast('▶️ هون بيشتغل فيديو ${s.name} (دقيقة ونص)')">▶</div>`:''}
+    </div>
+    <div class="sp-body">
+      <p class="sp-text">${s.text}</p>
+      <div class="sp-actions">
+        <button class="sp-act ${liked?'liked':''}" id="likeBtn-${s.id}" onclick="toggleLike('${s.id}')">
+          <span class="ic">${liked?'❤️':'🤍'}</span><span id="likeCount-${s.id}">${fmtK(likeN)}</span>
+        </button>
+        <button class="sp-act" onclick="document.getElementById('ci-${s.id}').focus()">
+          <span>💬</span><span>${fmtK(s.comments)}</span>
+        </button>
+        <button class="sp-act" onclick="toast('🔁 تمت مشاركة قصة ${s.name} 💜')">
+          <span>🔁</span><span>${s.shares}</span>
+        </button>
+      </div>
+    </div>
+    <div class="sp-cmts">
+      <div class="h2">💬 التعليقات (${fmtK(s.comments)})</div>
+      <div class="cmt-input">
+        <input id="ci-${s.id}" placeholder="اكتب تعليقك..." onkeydown="if(event.key==='Enter')addComment('${s.id}')">
+        <button onclick="addComment('${s.id}')">➤</button>
+      </div>
+      <div id="clist-${s.id}" style="margin-top:16px">${s.cmts.map(cmtHTML).join('')}</div>
+    </div>
+    ${hideHint?'':'<div class="sp-next">↓ اسحب لأعلى للقصة التالية</div>'}
+  </div>`;
+}
+function lockedPageHTML(){
+  return `<div class="story-page" style="justify-content:center;align-items:center;padding:30px 22px">
+    <div class="premium-card">
+      <span class="crown">👑</span>
+      <b>في +120 قصة ملهمة كمان!</b>
+      <p>وصلت لآخر القصص المجانية 🙌<br>فعّل <b style="display:inline;color:#FFB648">كيوتين بلس</b> وكمّل القراءة بدون حدود</p>
+      <button class="btn gold" onclick="openPremium()">👑 فعّل اشتراكك</button>
+    </div>
+  </div>`;
+}
+function openReader(id){
+  const list = isPremium ? STORIES : STORIES.filter(s=>!s.premium);
+  let html = list.map((s,i)=>storyPageHTML(s, isPremium && i===list.length-1)).join('');
+  if(!isPremium) html += lockedPageHTML();
+  document.getElementById('readerFeed').innerHTML = html;
+  document.getElementById('reader').classList.add('open');
+  const target = document.getElementById('sp-'+id);
+  if(target) target.scrollIntoView();
+  else document.getElementById('readerFeed').scrollTop = 0;
+}
+function closeReader(){ document.getElementById('reader').classList.remove('open'); }
+function toggleLike(id){
+  const s = STORIES.find(x=>x.id===id);
+  const liked = !likedSet.has(id);
+  if(liked) likedSet.add(id); else likedSet.delete(id);
+  const btn = document.getElementById('likeBtn-'+id);
+  btn.classList.toggle('liked', liked);
+  btn.querySelector('.ic').textContent = liked?'❤️':'🤍';
+  document.getElementById('likeCount-'+id).textContent = fmtK(s.likes+(liked?1:0));
+  if(liked) toast('أعجبتك قصة '+s.name+' ❤️');
+}
+function addComment(id){
+  const inp = document.getElementById('ci-'+id);
+  const v = inp.value.trim();
+  if(!v) return;
+  document.getElementById('clist-'+id)
+    .insertAdjacentHTML('afterbegin', cmtHTML({av:'🧑', name:'كرم (إنت)', txt:v, likes:'0'}));
+  inp.value = '';
+  toast('تم نشر تعليقك 💜');
+}
+
+/* ---------- habit daily check-in ---------- */
+function updateHabitStats(card){
+  const s = +card.dataset.success, t = +card.dataset.total;
+  const bar = card.querySelector('.mini-bar i');
+  const imp = card.querySelector('.imp');
+  const days = card.querySelector('.days');
+  if(t === 0){
+    bar.style.width = '4%';
+    imp.textContent = 'عادة جديدة 🌱';
+    days.textContent = 'سجّل أول يوم تحت 👇';
+    return;
+  }
+  const pct = Math.round(s/t*100);
+  bar.style.width = pct + '%';
+  imp.textContent = 'تحسّن ' + pct + '%';
+  days.textContent = s + ' يوم نجاح من أصل ' + t;
+}
+function renderCheckin(card){
+  const box = card.querySelector('.checkin');
+  const logged = card.dataset.logged;
+  if(!logged){
+    box.innerHTML = `<div class="ci-q">شو صار اليوم مع هالعادة؟ 🌤️</div>
+      <div class="ci-btns">
+        <button class="ci-win" onclick="logHabit(this,'win')">✅ عملت البديل</button>
+        <button class="ci-slip" onclick="logHabit(this,'slip')">💙 تعثرت، عادي</button>
+      </div>`;
+  } else if(logged === 'win'){
+    box.innerHTML = `<div class="ci-logged win"><span class="em">🎉</span>
+      <span>أحسنت! سجّلنا إنك عملت البديل اليوم — سنّور فخور فيك 🐉</span>
+      <button class="ci-undo" onclick="undoHabit(this)">تراجع</button></div>`;
+  } else {
+    box.innerHTML = `<div class="ci-logged slip"><span class="em">💙</span>
+      <span>ولا يهمّك أبدًا. يوم واحد ما بيهدّ تقدّمك — رصيدك المتراكم لسا محفوظ، وبكرا فرصة جديدة 🌅</span>
+      <button class="ci-undo" onclick="undoHabit(this)">تراجع</button></div>`;
+  }
+}
+function logHabit(btn, type){
+  const card = btn.closest('.habit-card');
+  card.dataset.total = (+card.dataset.total) + 1;
+  if(type === 'win') card.dataset.success = (+card.dataset.success) + 1;
+  card.dataset.logged = type;
+  updateHabitStats(card);
+  renderCheckin(card);
+  if(type === 'win'){
+    awardXp(15);
+    toast('+15 XP! خطوة حلوة اليوم 🎉');
+  } else {
+    toast('سجّلناها بكل حب 💙 المهم إنك صادق مع حالك');
+  }
+}
+function undoHabit(btn){
+  const card = btn.closest('.habit-card');
+  card.dataset.total = (+card.dataset.total) - 1;
+  if(card.dataset.logged === 'win') card.dataset.success = (+card.dataset.success) - 1;
+  card.dataset.logged = '';
+  updateHabitStats(card);
+  renderCheckin(card);
+}
+document.querySelectorAll('#habits .habit-card').forEach(card=>{
+  updateHabitStats(card);
+  renderCheckin(card);
+});
+
 /* ---------- mood ---------- */
 function setMood(btn){
   btn.parentNode.querySelectorAll('button').forEach(b=>b.classList.remove('on'));
   btn.classList.add('on');
-  toast('سجّلنا مزاجك ' + btn.textContent + ' — شكرًا لصراحتك 💜');
+  toast('سجّلنا مزاجك ' + btn.textContent + ' — شكرًا لصراحتك 💜 (+5 XP)');
+  awardXp(5);
 }
+
+/* ---------- تهيئة أولية ---------- */
+renderLevel();
+renderLeaderboard();
+renderChallenges();
 </script>
 </body>
 </html>
